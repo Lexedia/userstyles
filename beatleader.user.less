@@ -1,0 +1,744 @@
+/* ==UserStyle==
+@name           BeitLeaider
+@namespace      moe.lexedia.beatleader
+@version        0.0.1
+@description    A smooth, customisable userstyle for BeatLeader.
+@author         Lexedia
+@license        MIT
+
+@preprocessor less
+
+@var select theme       "Theme"       ["dark:Dark (Jirai Night)*", "light:Light (Jirai Day)", "auto:System"]
+@var select accentColor "Accent"      ["hotpink:Hot Pink*", "lavender:Lavender", "red:Red Rose", "coral:Coral", "sakura:Sakura"]
+
+@var range  cardRadius  "Card radius (px)"   [14, 0, 28, 1]
+@var range  cardBlur    "Glass blur (px)"    [10, 0, 24, 1]
+@var range  cardOpacity "Card opacity (%)"   [90, 40, 100, 1]
+@var range  navHeight   "Navbar height (px)" [48, 36, 72, 1]
+@var range  fontScale   "Font scale (%)"     [100, 80, 130, 1]
+
+@var select fontFamily  "Font" ["default:System default*", "inter:Inter", "nunito:Nunito", "poppins:Poppins", "outfit:Outfit", "quicksand:Quicksand", "teko:Teko"]
+
+==/UserStyle== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Teko:wght@400;500;600;700&display=swap');
+
+@-moz-document domain("beatleader.com") {
+  @accents: {
+    @hotpink: {
+      @main: #e8006a;
+      @soft: #ff4d9a;
+      @deep: #9b1040;
+      // @pp: #ffb3d9;
+      @pp: #f28fbc;
+    }
+
+    ;
+
+    @lavender: {
+      @main: #9b6dd6;
+      @soft: #c49ef5;
+      @deep: #5a2aaa;
+      @pp: #b39de2;
+    }
+
+    ;
+
+    @red: {
+      @main: #cc1a3a;
+      @soft: #f05070;
+      @deep: #7a0a20;
+      // @pp: #ffccd6;
+      @pp: #f28fbc;
+    }
+
+    ;
+
+    @coral: {
+      @main: #e84060;
+      @soft: #ff7090;
+      @deep: #8b1a30;
+      @pp: #e2a0ae;
+    }
+
+    ;
+
+    @sakura: {
+      @main: #d45090;
+      @soft: #f08ab5;
+      @deep: #7a2050;
+      @pp: #f28fbc;
+    }
+
+    ;
+  }
+
+  ;
+
+  @themes: {
+    @dark: {
+      @bg: #09050a;
+      @bg2: #110a12;
+      @fg: #1c1020;
+      @fg2: #271628;
+      @fg3: #332035;
+      @text: #f5e0ec;
+      @sub1: #c8a0bc;
+      @sub0: #7a5570;
+      @border: #4a2545;
+      @sel: #6e0838;
+      @inc: #6ecf7a;
+      @dec: #e06070;
+    }
+
+    ;
+
+    @light: {
+      @bg: #fef4f7;
+      @bg2: #fce8f1;
+      @fg: #fffbfd;
+      @fg2: #faeaf2;
+      @fg3: #f0d8e6;
+      @text: #1a0812;
+      @sub1: #5a2040;
+      @sub0: #8a5a70;
+      @border: #e0b0cc;
+      @sel: #8b0045;
+      @inc: #157030;
+      @dec: #b01828;
+    }
+
+    ;
+  }
+
+  ;
+
+  @_r: unit(@cardRadius, px);
+  @_bl: unit(@cardBlur, px);
+  @_nav: unit(@navHeight, px);
+  @_fs: unit(@fontScale, %);
+
+  #applyFont() when (@fontFamily =inter) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Inter', system-ui, sans-serif !important;
+    }
+  }
+
+  #applyFont() when (@fontFamily =nunito) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Nunito', system-ui, sans-serif !important;
+    }
+  }
+
+  #applyFont() when (@fontFamily =poppins) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Poppins', system-ui, sans-serif !important;
+    }
+  }
+
+  #applyFont() when (@fontFamily =outfit) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Outfit', system-ui, sans-serif !important;
+    }
+  }
+
+  #applyFont() when (@fontFamily =quicksand) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Quicksand', system-ui, sans-serif !important;
+    }
+  }
+
+  #applyFont() when (@fontFamily =teko) {
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Teko', system-ui, sans-serif !important;
+    }
+  }
+
+  html {
+    font-size: @_fs !important;
+  }
+
+  #applyFont();
+
+  #applyTheme(@lookup) {
+    @bg: @themes[@@lookup][@bg];
+    @bg2: @themes[@@lookup][@bg2];
+    @fg: @themes[@@lookup][@fg];
+    @fg2: @themes[@@lookup][@fg2];
+    @fg3: @themes[@@lookup][@fg3];
+    @text: @themes[@@lookup][@text];
+    @sub1: @themes[@@lookup][@sub1];
+    @sub0: @themes[@@lookup][@sub0];
+    @border: @themes[@@lookup][@border];
+    @sel: @themes[@@lookup][@sel];
+    @inc: @themes[@@lookup][@inc];
+    @dec: @themes[@@lookup][@dec];
+
+    @accent: @accents[@@accentColor][@main];
+    @soft: @accents[@@accentColor][@soft];
+    @deep: @accents[@@accentColor][@deep];
+    @pp: @accents[@@accentColor][@pp];
+
+    :root {
+      --background: @bg;
+      --foreground: @fg;
+      --textColor: @text;
+      --linkColor: @accent;
+      --ppColour: @pp;
+      --alternate: @soft;
+      --selected: @sel;
+      --hover: @fg2;
+      --highlight: @fg3;
+      --decrease: @dec;
+      --increase: @inc;
+      --dimmed: @border;
+      --row-separator: @border;
+      --faded: @sub0;
+      --beatleader-primary: @accent;
+      --beatleader-secondary: @deep;
+      --range-handle-inactive: @accent;
+      --range-handle: @accent;
+      --range-handle-focus: @soft;
+      --range-range-inactive: @accent;
+      --range-pip: @deep;
+      --range-pip-active: @accent;
+      --range-pip-hover: @accent;
+      --range-pip-in-range-text: @accent;
+      --range-pip-active-text: @accent;
+      --range-pip-hover-text: @accent;
+    }
+
+    html,
+    body {
+      background-color: @bg !important;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 60% at 5% 0%, fade(@deep, 28%) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 95% 100%, fade(@accent, 20%) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 60% 30%, fade(@deep, 10%) 0%, transparent 65%),
+        @bg;
+      pointer-events: none;
+    }
+
+    nav {
+      height: @_nav !important;
+      background-color: fade(@fg, 88%) !important;
+      backdrop-filter: blur(20px) saturate(1.5) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(1.5) !important;
+      border-bottom: 1px solid fade(@accent, 30%) !important;
+      box-shadow:
+        0 2px 0 fade(@accent, 40%),
+        0 4px 40px fade(@bg, 90%),
+        0 0 80px fade(@accent, 8%) !important;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, @accent, @soft, @accent, transparent);
+        opacity: 0.9;
+      }
+
+      .name {
+        color: @text !important;
+      }
+
+      .leaderboard-type {
+        color: @sub0 !important;
+      }
+
+      > :not(.right):hover,
+      >.right> :not(.dropdown-menu):hover {
+        background-color: fade(@accent, 10%) !important;
+        transition: background-color 0.2s ease !important;
+      }
+
+      .search-box {
+        background-color: fade(@fg2, 70%) !important;
+        border: 1px solid fade(@border, 80%) !important;
+        border-radius: 10px !important;
+        color: @text !important;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+
+        &:focus-within {
+          border-color: @accent !important;
+          box-shadow: 0 0 0 3px fade(@accent, 18%), inset 0 0 12px fade(@accent, 6%) !important;
+        }
+      }
+    }
+
+    .content-box {
+      background-color: fade(@fg, @cardOpacity) !important;
+      border-radius: @_r !important;
+      border: 1px solid fade(@border, 80%) !important;
+      backdrop-filter: blur(@_bl) saturate(1.3) !important;
+      -webkit-backdrop-filter: blur(@_bl) saturate(1.3) !important;
+      box-shadow:
+        0 4px 28px fade(@bg, 80%),
+        0 1px 0 fade(@text, 5%) inset,
+        0 0 0 0.5px fade(@accent, 12%) !important;
+      transition: box-shadow 0.3s ease !important;
+
+      &::before {
+        content: '';
+        display: block;
+        height: 1px;
+        margin: 0 20%;
+        background: linear-gradient(90deg, transparent, fade(@accent, 45%), transparent);
+        border-radius: 99px;
+      }
+    }
+
+    .song-score,
+    .score,
+    .scorerow,
+    .player-score,
+    .mini-player,
+    .score-row {
+      background-color: fade(@fg2, 60%) !important;
+      border-radius: calc(@_r - 4px) !important;
+      border: 1px solid fade(@border, 40%) !important;
+      transition: background-color 0.15s ease, border-color 0.15s ease !important;
+
+      &:hover {
+        background-color: fade(@accent, 8%) !important;
+        border-color: fade(@accent, 25%) !important;
+      }
+    }
+
+    .player-card {
+      border-radius: @_r !important;
+      background-color: fade(@fg, 75%) !important;
+      border: 1px solid fade(@border, 60%) !important;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+
+      &:hover {
+        background-color: fade(@accent, 8%) !important;
+        border-color: fade(@accent, 35%) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 28px fade(@accent, 14%), 0 0 0 1px fade(@accent, 20%) !important;
+      }
+
+      &.current {
+        border-color: @accent !important;
+        box-shadow:
+          0 0 0 2px fade(@accent, 40%),
+          0 6px 24px fade(@accent, 18%),
+          inset 0 0 20px fade(@accent, 5%) !important;
+      }
+
+      .rank {
+        border-radius: 6px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+
+        &.gold {
+          background: linear-gradient(135deg, #d4a017, #f0c030) !important;
+          color: #1a1000 !important;
+        }
+
+        &.silver {
+          background: linear-gradient(135deg, #7a8898, #a8b8c8) !important;
+          color: #0a1018 !important;
+        }
+
+        &.brown {
+          background: linear-gradient(135deg, #7a4020, #a06040) !important;
+          color: #fff5ec !important;
+        }
+      }
+
+      .steam-and-pp {
+        color: @pp !important;
+        font-weight: 700 !important;
+        text-shadow: 0 0 12px fade(@accent, 30%) !important;
+      }
+    }
+
+    .score-in-list {
+      border-bottom: 1px solid fade(@border, 40%) !important;
+      transition: background-color 0.15s ease !important;
+
+      &:hover {
+        background-color: fade(@accent, 5%) !important;
+      }
+    }
+
+    .badge {
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease !important;
+
+      &:hover {
+        transform: translateY(-2px) scale(1.04) !important;
+        box-shadow: 0 4px 12px fade(@accent, 20%) !important;
+      }
+    }
+
+    .button {
+      border-radius: 10px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+
+      &:not([disabled]):hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 6px 20px fade(@accent, 28%) !important;
+      }
+
+      &:active {
+        transform: scale(0.96) !important;
+      }
+    }
+
+    .player-nickname,
+    .player-nickname .nickname {
+      color: @text !important;
+    }
+
+    .player-ranking .badge {
+      background-color: fade(@deep, 30%) !important;
+      border: 1px solid fade(@accent, 25%) !important;
+      color: @soft !important;
+    }
+
+    .player-general-info img,
+    .avatar-container img {
+      border-radius: 50% !important;
+      box-shadow:
+        0 0 0 2px @bg,
+        0 0 0 4px @accent,
+        0 0 28px fade(@accent, 40%),
+        0 0 56px fade(@accent, 20%) !important;
+      transition: box-shadow 0.4s ease !important;
+
+      &:hover {
+        box-shadow:
+          0 0 0 2px @bg,
+          0 0 0 4px @soft,
+          0 0 40px fade(@soft, 60%),
+          0 0 70px fade(@accent, 30%) !important;
+      }
+    }
+
+    .dropdown-menu {
+      background-color: fade(@fg, 95%) !important;
+      border: 1px solid fade(@border, 80%) !important;
+      border-radius: @_r !important;
+      box-shadow: 0 12px 40px fade(@bg, 80%), 0 0 0 1px fade(@accent, 8%) !important;
+      backdrop-filter: blur(@_bl) !important;
+      -webkit-backdrop-filter: blur(@_bl) !important;
+    }
+
+    .dropdown-item {
+      color: @text !important;
+      border-bottom: 1px solid fade(@border, 35%) !important;
+      transition: background-color 0.15s ease, color 0.15s ease !important;
+
+      &:hover {
+        background-color: fade(@accent, 10%) !important;
+        color: @soft !important;
+      }
+
+      &.selected,
+      &.is-active {
+        background: linear-gradient(90deg, fade(@accent, 20%), fade(@deep, 10%)) !important;
+        color: @soft !important;
+        border-left: 3px solid @accent !important;
+      }
+    }
+
+    .pagination-link {
+      background: fade(@fg2, 60%) !important;
+      border: 1px solid fade(@border, 50%) !important;
+      border-radius: 10px !important;
+      color: @sub1 !important;
+      transition: all 0.2s ease !important;
+
+      &.is-current {
+        background: linear-gradient(135deg, @accent, @deep) !important;
+        border-color: @accent !important;
+        color: #fff !important;
+        box-shadow: 0 4px 16px fade(@accent, 45%) !important;
+      }
+
+      &:hover:not(.is-current) {
+        background-color: fade(@accent, 12%) !important;
+        border-color: fade(@accent, 30%) !important;
+        color: @soft !important;
+      }
+    }
+
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select,
+    .selectContainer {
+      background-color: fade(@fg2, 80%) !important;
+      border: 1px solid fade(@border, 80%) !important;
+      color: @text !important;
+      border-radius: 10px !important;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+
+      &::placeholder {
+        color: @sub0 !important;
+      }
+
+      &:focus,
+      &:focus-within {
+        border-color: @accent !important;
+        box-shadow: 0 0 0 3px fade(@accent, 18%), 0 0 12px fade(@accent, 10%) !important;
+      }
+    }
+
+    .window,
+    .dialog-content {
+      background-color: @fg !important;
+      color: @text !important;
+      border-radius: @_r !important;
+      border: 1px solid fade(@border, 60%) !important;
+      box-shadow: 0 24px 64px fade(@bg, 90%), 0 0 0 1px fade(@accent, 10%) !important;
+    }
+
+    .bg {
+      backdrop-filter: blur(16px) saturate(1.2) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+    }
+
+    * {
+      scrollbar-width: thin !important;
+      scrollbar-color: fade(@accent, 35%) fade(@fg2, 50%) !important;
+    }
+
+    *::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: fade(@fg2, 30%);
+      border-radius: 99px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: fade(@accent, 40%);
+      border-radius: 99px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: fade(@soft, 70%);
+    }
+
+    .map-card {
+      border-radius: @_r !important;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease !important;
+
+      &:hover {
+        transform: translateY(-6px) scale(1.015) !important;
+        box-shadow:
+          0 12px 40px fade(@accent, 22%),
+          0 0 0 1px fade(@accent, 20%) !important;
+      }
+
+      .other-details {
+        background: linear-gradient(to top, fade(@bg, 90%) 0%, fade(@bg, 60%) 60%, transparent 100%) !important;
+        border-radius: 0 0 @_r @_r !important;
+      }
+    }
+
+    a:not(.button):not(.pagination-link) {
+      color: @accent !important;
+      transition: color 0.15s ease, opacity 0.15s ease !important;
+
+      &:hover {
+        color: @soft !important;
+        opacity: 0.9 !important;
+      }
+    }
+
+    .aside-content-box,
+    aside .content-box {
+      border-radius: @_r !important;
+    }
+
+    .dropdown-filter {
+      border: 1px solid fade(@border, 50%) !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      transition: border-color 0.2s ease !important;
+
+      .dropdown-header {
+        background-color: fade(@fg2, 70%) !important;
+        transition: background-color 0.15s ease !important;
+
+        &:hover {
+          background-color: fade(@accent, 8%) !important;
+        }
+      }
+
+      .dropdown-content {
+        background-color: fade(@fg, 95%) !important;
+      }
+
+      &.has-value {
+        border-color: fade(@accent, 45%) !important;
+      }
+    }
+
+    .rangeSlider {
+      background-color: fade(@border, 60%) !important;
+    }
+
+    .rangeSlider .rangeBar {
+      background: linear-gradient(90deg, @deep, @accent) !important;
+    }
+
+    .rangeSlider.focus .rangeBar,
+    .rangeSlider.focus .rangeNub {
+      background-color: @accent !important;
+    }
+
+    .default-notification-style {
+      border-radius: 12px !important;
+      border: 1px solid fade(@border, 60%) !important;
+      box-shadow: 0 8px 28px fade(@bg, 70%) !important;
+    }
+
+    .footer-box {
+      background-color: fade(@fg, 70%) !important;
+      border-top: 1px solid fade(@border, 40%) !important;
+    }
+
+    .clan-badges .badge {
+      font-weight: 800 !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    .pp-container {
+      background-color: @fg2 !important;
+    }
+
+    .pp {
+      color: @pp !important;
+      text-shadow: 0 0 10px fade(@accent, 35%) !important;
+    }
+
+    ::selection {
+      background-color: fade(@accent, 35%) !important;
+      color: @text !important;
+    }
+
+    .cover-image,
+    .profile-header {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom,
+            transparent 30%,
+            fade(@bg, 75%) 100%);
+        pointer-events: none;
+      }
+    }
+
+    nav .is-active,
+    nav [aria-current="page"] {
+      color: @soft !important;
+      border-bottom: 2px solid @accent !important;
+    }
+
+    .mini-profile-box,
+    .clan-box,
+    .player-mini {
+      background-color: fade(@fg2, 70%) !important;
+      border: 1px solid fade(@border, 50%) !important;
+      border-radius: @_r !important;
+    }
+
+    * {
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .main.as-box {
+      background-color: fade(@bg2, 70%) !important;
+    }
+
+    .player {
+      background-color: @bg2 !important;
+    }
+
+    .darkened-background {
+      background-color: @bg !important;
+    }
+
+    .views.darkened-background {
+      background-color: @bg2 !important;
+    }
+
+    .followers-and-socials {
+      background-color: @bg2 !important;
+    }
+
+    .player-container {
+      background-color: @bg2 !important;
+    }
+  }
+
+  #selectTheme() when (@theme =dark) {
+    #applyTheme(dark);
+  }
+
+  #selectTheme() when (@theme =light) {
+    #applyTheme(light);
+  }
+
+  #selectTheme() when (@theme =auto) {
+    @media (prefers-color-scheme: dark) {
+      #applyTheme(dark);
+    }
+
+    @media (prefers-color-scheme: light) {
+      #applyTheme(light);
+    }
+  }
+
+  #selectTheme();
+}
